@@ -1,14 +1,16 @@
 import { log } from 'console';
 import { ILLMService, ChatMessage, CompletionOptions, ToolDefinition, ToolCallResult } from '../../core/interfaces/llm.interface';
 import { debugLogger, DebugLogger } from '../../core/logger';
-declare const process: { env: { DEEPSEEK_API_KEY?: string; DEEPSEEK_BASE_URL?: string } };
+declare const process: { env: { DEEPSEEK_API_KEY?: string; DEEPSEEK_BASE_URL?: string; DEEPSEEK_MODEL?: string } };
 export class DeepSeekService implements ILLMService {
   private apiKey: string;
   private baseUrl: string;
+  private model: string;
 
-  constructor(apiKey?: string, baseUrl?: string) {
+  constructor(apiKey?: string, baseUrl?: string, model?: string) {
     this.apiKey = apiKey || process.env.DEEPSEEK_API_KEY || 'mock-key';
     this.baseUrl = baseUrl || process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com';
+    this.model = model || process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash';
   }
 
   async generateCompletion(
@@ -20,7 +22,7 @@ export class DeepSeekService implements ILLMService {
       : [];
 
     const requestBody = {
-      model: 'deepseek-chat',
+      model: this.model,
       messages: [...systemPromptMessage, ...messages],
       temperature: options?.temperature ?? 0.7,
       max_tokens: options?.maxTokens,
@@ -48,7 +50,7 @@ export class DeepSeekService implements ILLMService {
           debugLogger.log('LLM', 'System prompt message:', systemPromptMessage);
 
     const requestBody = {
-      model: 'deepseek-chat',
+      model: this.model,
       messages: [...systemPromptMessage, ...messages],
       temperature: options?.temperature ?? 0.7,
       max_tokens: options?.maxTokens,
@@ -136,7 +138,7 @@ export class DeepSeekService implements ILLMService {
       : [];
 
     const requestBody = {
-      model: 'deepseek-chat',
+      model: this.model,
       messages: [...systemPromptMessage, ...messages],
       temperature: options?.temperature ?? 0.0, // Low temperature for extraction accuracy
       tools: tools.map(t => ({

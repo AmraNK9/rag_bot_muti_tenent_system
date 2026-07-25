@@ -585,8 +585,8 @@ router.get('/chatbot-admin/system-prompt', chatbotAdminAuthMiddleware, async (re
     const factory = new SystemPromptFactory();
     const business = await Business.findByPk(chatbot.business_id);
     const context = {
-      businessName: business ? business.name : 'Platform',
-      businessDetailInfo: business ? business.detail_info : '',
+      businessName: chatbot.name,
+      businessDetailInfo: chatbot.description || (business ? business.detail_info : ''),
       botName: chatbot.name,
       botType: chatbot.type
     };
