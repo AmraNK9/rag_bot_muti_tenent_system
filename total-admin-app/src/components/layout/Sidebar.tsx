@@ -1,6 +1,6 @@
 import React from 'react';
 
-type TabId = 'analytics' | 'resellers' | 'requests' | 'topups' | 'plans' | 'system-bot' | 'settings' | 'logs';
+type TabId = 'analytics' | 'resellers' | 'requests' | 'topups' | 'plans' | 'system-bot' | 'settings' | 'logs' | 'users';
 
 interface SidebarProps {
   activeTab: TabId;
@@ -12,6 +12,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onLog
   const tabs = [
     { id: 'analytics' as TabId, label: 'Analytics', icon: '📈' },
     { id: 'resellers' as TabId, label: 'Resellers', icon: '👥' },
+    { id: 'users' as TabId, label: 'Users', icon: '🧑‍💼' },
     { id: 'requests' as TabId, label: 'Plan Upgrades', icon: '📥' },
     { id: 'topups' as TabId, label: 'Reseller Deposits', icon: '💸' },
     { id: 'plans' as TabId, label: 'Pricing Plans', icon: '💎' },

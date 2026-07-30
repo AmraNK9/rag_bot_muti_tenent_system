@@ -25,8 +25,9 @@ import { PlansTab } from './components/features/plans/PlansTab';
 import { SettingsTab } from './components/features/settings/SettingsTab';
 import { LogsTab } from './components/features/logs/LogsTab';
 import { SystemBotTab } from './components/features/system-bot/SystemBotTab';
+import { UsersTab } from './components/features/users/UsersTab';
 
-type TabId = 'analytics' | 'resellers' | 'requests' | 'topups' | 'plans' | 'system-bot' | 'settings' | 'logs';
+type TabId = 'analytics' | 'resellers' | 'requests' | 'topups' | 'plans' | 'system-bot' | 'settings' | 'logs' | 'users';
 
 export default function App() {
   const [secret, setSecret] = useState<string | null>(localStorage.getItem('total_admin_secret'));
@@ -240,6 +241,7 @@ export default function App() {
               {activeTab === 'system-bot' && 'Configure AI Assistant guidelines, FAQs, and Telegram Bot token.'}
               {activeTab === 'settings' && 'Update system defaults for referrals and fee splits.'}
               {activeTab === 'logs' && 'Global actions audit history trails.'}
+              {activeTab === 'users' && 'Manually create chatbot-admin user accounts.'}
             </p>
           </div>
         </header>
@@ -292,6 +294,8 @@ export default function App() {
           )}
 
           {activeTab === 'logs' && <LogsTab logs={logs} loadingLogs={loadingLogs} />}
+
+          {activeTab === 'users' && <UsersTab />}
         </div>
       </main>
 

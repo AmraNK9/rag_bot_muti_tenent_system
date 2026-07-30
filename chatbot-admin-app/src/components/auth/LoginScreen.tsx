@@ -4,6 +4,8 @@ import { useAuth } from '../../contexts/AuthContext';
 import { login as apiLogin, registerStandalone } from '../../api/client';
 
 
+const SIGNUP_DISABLED = import.meta.env.VITE_DISABLE_SIGNUP === 'true';
+
 export const LoginScreen: React.FC = () => {
   const { t } = useTranslation('auth');
   const { t: tc } = useTranslation('common');
@@ -21,7 +23,7 @@ export const LoginScreen: React.FC = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref') || params.get('referralCode');
-    if (ref) {
+    if (ref && !SIGNUP_DISABLED) {
       setReferralCode(ref);
       setIsLogin(false);
     }
@@ -64,14 +66,16 @@ export const LoginScreen: React.FC = () => {
       </div>
 
       <div className="auth-body">
-        <div className="auth-tabs">
-          <button className={`auth-tab ${isLogin ? 'active' : ''}`} onClick={() => switchTab(true)}>
-            {t('login.tabLogin')}
-          </button>
-          <button className={`auth-tab ${!isLogin ? 'active' : ''}`} onClick={() => switchTab(false)}>
-            {t('login.tabRegister')}
-          </button>
-        </div>
+        {!SIGNUP_DISABLED && (
+          <div className="auth-tabs">
+            <button className={`auth-tab ${isLogin ? 'active' : ''}`} onClick={() => switchTab(true)}>
+              {t('login.tabLogin')}
+            </button>
+            <button className={`auth-tab ${!isLogin ? 'active' : ''}`} onClick={() => switchTab(false)}>
+              {t('login.tabRegister')}
+            </button>
+          </div>
+        )}
 
         {error && <div className="alert-box alert-error">⚠️ {error}</div>}
 

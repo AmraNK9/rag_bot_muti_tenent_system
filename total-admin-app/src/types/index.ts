@@ -99,3 +99,10 @@ export interface SystemBotFaq {
   is_active: boolean;
   created_at: string;
 }
+
+export interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+}

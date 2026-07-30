@@ -1418,6 +1418,74 @@ router.delete('/total-admin/system-bot/faqs/:id', adminSecretAuth, async (req: R
     return res.status(500).json({ success: false, error: error instanceof Error ? error.message : String(error) });
   }
 });
+// ─── Super Admin: List Users ─────────────────────────────────────────────────
+router.get('/total-admin/users', adminSecretAuth, async (req: Request, res: Response) => {
+  try {
+    const users = await ChatbotAdmin.findAll({
+      where: { is_standalone: true },
+      attributes: ['id', 'name', 'email', 'is_standalone', 'created_at'],
+      order: [['created_at', 'DESC']],
+    });
+    return res.json({ success: true, users });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
+// ─── Super Admin: Create User ────────────────────────────────────────────────
+router.post('/total-admin/users', adminSecretAuth, async (req: Request, res: Response) => {
+  try {
+    const { name, email, password, referralCode } = req.body;
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, error: 'Missing required fields: "name", "email", and "password".' });
+    }
+
+    let referredByResellerId: number | null = null;
+    if (referralCode) {
+      const reseller = await Reseller.findOne({ where: { id: Number(referralCode) } });
+      if (reseller) {
+        referredByResellerId = reseller.id;
+      }
+    }
+
+    const result = await chatbotAdminAuthService.registerStandalone({
+      name,
+      email,
+      password,
+      referredByResellerId,
+    });
+
+    return res.json({
+      success: true,
+      admin: { id: result.admin.id, name: result.admin.name, email: result.admin.email },
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
+// ─── Super Admin: Reset User Password ───────────────────────────────────────
+router.put('/total-admin/users/:id/reset-password', adminSecretAuth, async (req: Request, res: Response) => {
+  try {
+    const userId = Number(req.params.id);
+    const { newPassword } = req.body;
+    if (!newPassword || newPassword.length < 6) {
+      return res.status(400).json({ success: false, error: 'New password must be at least 6 characters.' });
+    }
+
+    const user = await ChatbotAdmin.findOne({ where: { id: userId, is_standalone: true } });
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    await user.update({ password: hashedPassword });
+
+    return res.json({ success: true, message: `Password for "${user.name}" has been reset successfully.` });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error instanceof Error ? error.message : String(error) });
+  }
+});
 
 
 export { router };

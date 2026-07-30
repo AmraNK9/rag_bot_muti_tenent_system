@@ -131,3 +131,19 @@ export const updateSystemBotFaq = (id: number, data: { question?: string; answer
 
 export const deleteSystemBotFaq = (id: number) =>
   api.delete(`/total-admin/system-bot/faqs/${id}`).then((r) => r.data);
+
+// ─── Users ──────────────────────────────────────────────────────────────────
+export const getUsers = () =>
+  api.get('/total-admin/users').then((r) => r.data);
+
+export const createUser = (data: {
+  name: string;
+  email: string;
+  password: string;
+  referralCode?: string;
+}) =>
+  api.post('/total-admin/users', data).then((r) => r.data);
+
+export const resetUserPassword = (id: number, newPassword: string) =>
+  api.put(`/total-admin/users/${id}/reset-password`, { newPassword }).then((r) => r.data);
+
