@@ -19,13 +19,6 @@ const ToastContext = createContext<ToastContextValue>({ showToast: () => {} });
 
 export const useToast = () => useContext(ToastContext);
 
-const ICONS: Record<ToastType, string> = {
-  success: '✅',
-  error: '❌',
-  warning: '⚠️',
-  info: 'ℹ️',
-};
-
 const ARIA_ROLES: Record<ToastType, 'alert' | 'status'> = {
   success: 'status',
   error: 'alert',
@@ -33,16 +26,51 @@ const ARIA_ROLES: Record<ToastType, 'alert' | 'status'> = {
   info: 'status',
 };
 
+// Clean SVG icons — no emoji
+const ToastIcon: React.FC<{ type: ToastType }> = ({ type }) => {
+  const style: React.CSSProperties = { display: 'block', flexShrink: 0 };
+
+  if (type === 'success') return (
+    <svg style={style} width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="7.25" stroke="var(--green)" strokeWidth="1.5" />
+      <path d="M5 8.2l2 2 4-4" stroke="var(--green)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+
+  if (type === 'error') return (
+    <svg style={style} width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="7.25" stroke="var(--red)" strokeWidth="1.5" />
+      <path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--red)" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+
+  if (type === 'warning') return (
+    <svg style={style} width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 2L14.5 13.5H1.5L8 2z" stroke="var(--yellow)" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M8 6.5v3" stroke="var(--yellow)" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="8" cy="11" r="0.75" fill="var(--yellow)" />
+    </svg>
+  );
+
+  // info
+  return (
+    <svg style={style} width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="7.25" stroke="var(--primary)" strokeWidth="1.5" />
+      <path d="M8 7v4" stroke="var(--primary)" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="8" cy="5" r="0.75" fill="var(--primary)" />
+    </svg>
+  );
+};
+
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const counterRef = useRef(0);
 
   const removeToast = useCallback((id: number) => {
-    // Trigger exit animation first
     setToasts(prev => prev.map(t => t.id === id ? { ...t, exiting: true } : t));
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
-    }, 280);
+    }, 200);
   }, []);
 
   const showToast = useCallback((
@@ -51,7 +79,6 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     message?: string,
     duration = 3500,
   ) => {
-    // Deduplicate: skip if identical toast is already visible
     setToasts(prev => {
       const isDuplicate = prev.some(
         t => !t.exiting && t.type === type && t.title === title && t.message === message
@@ -59,7 +86,6 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (isDuplicate) return prev;
 
       const id = ++counterRef.current;
-      // Schedule auto-dismiss
       setTimeout(() => removeToast(id), duration);
       return [...prev, { id, type, title, message, duration }];
     });
@@ -76,7 +102,9 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             className={`toast toast-${t.type}${t.exiting ? ' toast-exit' : ''}`}
             onClick={() => removeToast(t.id)}
           >
-            <span className="toast-icon" aria-hidden="true">{ICONS[t.type]}</span>
+            <span className="toast-icon" aria-hidden="true">
+              <ToastIcon type={t.type} />
+            </span>
             <div className="toast-body">
               <div className="toast-title">{t.title}</div>
               {t.message && <div className="toast-msg">{t.message}</div>}
@@ -84,8 +112,8 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             <button
               className="toast-close"
               onClick={e => { e.stopPropagation(); removeToast(t.id); }}
-              aria-label="Dismiss notification"
-            >✕</button>
+              aria-label="Dismiss"
+            >×</button>
             {!t.exiting && (
               <div
                 className="toast-progress"
