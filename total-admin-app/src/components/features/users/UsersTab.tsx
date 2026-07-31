@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { AdminUser } from '../../../types';
-import { getUsers, createUser, resetUserPassword } from '../../../api/client';
+import { getUsers, createUser, resetUserPassword, grantCredits } from '../../../api/client';
 
 // ─── Password Reset Modal ─────────────────────────────────────────────────────
 interface ResetModalProps {
@@ -115,6 +115,135 @@ const ResetPasswordModal: React.FC<ResetModalProps> = ({ user, onClose, onSucces
   );
 };
 
+// ─── Grant Credits Modal ──────────────────────────────────────────────────────
+interface GrantCreditsModalProps {
+  user: AdminUser;
+  onClose: () => void;
+  onSuccess: (msg: string) => void;
+}
+
+const GrantCreditsModal: React.FC<GrantCreditsModalProps> = ({ user, onClose, onSuccess }) => {
+  const [amount, setAmount] = useState('');
+  const [note, setNote] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const num = Number(amount);
+    if (!amount || isNaN(num) || num <= 0 || !Number.isInteger(num)) {
+      setError('Enter a valid whole number greater than 0.');
+      return;
+    }
+    setLoading(true);
+    setError('');
+    try {
+      const res = await grantCredits(user.id, num, note || undefined);
+      if (res.success) {
+        onSuccess(`✅ Granted ${num.toLocaleString()} credits to "${user.name}". New balance: ${res.newBalance?.toLocaleString() ?? '?'}`);
+        onClose();
+      } else {
+        setError(res.error || 'Failed to grant credits.');
+      }
+    } catch (err: any) {
+      setError(err?.response?.data?.error || err.message || 'Something went wrong.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div
+      style={{
+        position: 'fixed', inset: 0, zIndex: 1000,
+        background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(6px)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: 16,
+      }}
+      onClick={onClose}
+    >
+      <div
+        className="card"
+        style={{ width: '100%', maxWidth: 440, padding: '28px 32px' }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
+          <div>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, margin: 0 }}>🎁 Grant Credits</h3>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 4 }}>
+              {user.name} · <span style={{ fontFamily: 'monospace' }}>{user.email}</span>
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.2rem', padding: 4 }}
+          >×</button>
+        </div>
+
+        {/* Warning badge */}
+        <div style={{
+          background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.35)',
+          borderRadius: 8, padding: '8px 12px', marginBottom: 18, fontSize: '0.78rem',
+          color: '#b45309', display: 'flex', gap: 6, alignItems: 'flex-start',
+        }}>
+          <span>⚠️</span>
+          <span>For <strong>sponsors / testers only</strong>. Credits are added directly — no invoice, no reseller, no finance trail.</span>
+        </div>
+
+        {error && (
+          <div className="alert-box alert-error" style={{ marginBottom: 14 }}>⚠️ {error}</div>
+        )}
+
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="form-group" style={{ margin: 0 }}>
+            <label>Credits to add <span style={{ color: 'var(--danger)' }}>*</span></label>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              placeholder="e.g. 500"
+              value={amount}
+              onChange={e => setAmount(e.target.value)}
+              required
+              autoFocus
+            />
+          </div>
+
+          <div className="form-group" style={{ margin: 0 }}>
+            <label>
+              Note{' '}
+              <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '0.78rem' }}>(Optional — for logs only)</span>
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Beta tester, Sponsor grant Q3"
+              value={note}
+              onChange={e => setNote(e.target.value)}
+              maxLength={120}
+            />
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
+            <button type="button" className="btn btn-secondary" onClick={onClose} style={{ flex: 1, minHeight: 40 }}>
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={loading}
+              style={{ flex: 1, minHeight: 40, background: 'linear-gradient(135deg, #059669, #10b981)' }}
+            >
+              {loading ? (
+                <><div className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} /> Granting…</>
+              ) : '🎁 Grant Credits'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 // ─── Main UsersTab ────────────────────────────────────────────────────────────
 export const UsersTab: React.FC = () => {
   // List state
@@ -136,6 +265,10 @@ export const UsersTab: React.FC = () => {
   // Password reset state
   const [resetTarget, setResetTarget] = useState<AdminUser | null>(null);
   const [resetSuccess, setResetSuccess] = useState('');
+
+  // Grant credits state
+  const [grantTarget, setGrantTarget] = useState<AdminUser | null>(null);
+  const [grantSuccess, setGrantSuccess] = useState('');
 
   const fetchUsers = useCallback(async () => {
     setLoadingUsers(true);
@@ -299,6 +432,10 @@ export const UsersTab: React.FC = () => {
           </div>
         </div>
 
+        {grantSuccess && (
+          <div className="alert-box alert-success" style={{ marginBottom: 14 }}>{grantSuccess}</div>
+        )}
+
         {resetSuccess && (
           <div className="alert-box alert-success" style={{ marginBottom: 14 }}>{resetSuccess}</div>
         )}
@@ -353,13 +490,22 @@ export const UsersTab: React.FC = () => {
                       {formatDate(user.created_at)}
                     </td>
                     <td style={{ padding: '12px 12px' }}>
-                      <button
-                        className="btn btn-secondary"
-                        onClick={() => { setResetSuccess(''); setResetTarget(user); }}
-                        style={{ fontSize: '0.78rem', padding: '5px 12px', height: 30 }}
-                      >
-                        🔑 Reset Password
-                      </button>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <button
+                          className="btn btn-secondary"
+                          onClick={() => { setGrantSuccess(''); setResetSuccess(''); setGrantTarget(user); }}
+                          style={{ fontSize: '0.78rem', padding: '5px 12px', height: 30, color: '#059669', borderColor: 'rgba(5,150,105,0.4)' }}
+                        >
+                          🎁 Grant Credits
+                        </button>
+                        <button
+                          className="btn btn-secondary"
+                          onClick={() => { setResetSuccess(''); setGrantSuccess(''); setResetTarget(user); }}
+                          style={{ fontSize: '0.78rem', padding: '5px 12px', height: 30 }}
+                        >
+                          🔑 Reset Password
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -375,6 +521,15 @@ export const UsersTab: React.FC = () => {
           user={resetTarget}
           onClose={() => setResetTarget(null)}
           onSuccess={() => setResetSuccess(`✅ Password for "${resetTarget.name}" has been reset successfully.`)}
+        />
+      )}
+
+      {/* ── Grant Credits Modal ── */}
+      {grantTarget && (
+        <GrantCreditsModal
+          user={grantTarget}
+          onClose={() => setGrantTarget(null)}
+          onSuccess={(msg) => setGrantSuccess(msg)}
         />
       )}
     </div>

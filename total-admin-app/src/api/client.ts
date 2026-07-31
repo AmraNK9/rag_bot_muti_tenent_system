@@ -147,3 +147,6 @@ export const createUser = (data: {
 export const resetUserPassword = (id: number, newPassword: string) =>
   api.put(`/total-admin/users/${id}/reset-password`, { newPassword }).then((r) => r.data);
 
+// ─── Grant Credits (Sponsor / Tester — no finance logic) ────────────────────
+export const grantCredits = (id: number, credits: number, note?: string) =>
+  api.post(`/total-admin/users/${id}/grant-credits`, { credits, note }).then((r) => r.data);

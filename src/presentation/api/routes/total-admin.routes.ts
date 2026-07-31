@@ -1487,5 +1487,47 @@ router.put('/total-admin/users/:id/reset-password', adminSecretAuth, async (req:
   }
 });
 
+// ─── Super Admin: Grant Credits (Sponsor / Tester) ─────────────────────────
+// Directly adds credits to a standalone user's business account.
+// This is intentionally separate from all finance/reseller/topup logic —
+// no TopUpHistory, no commissions, no notifications. Use for sponsors/testers only.
+router.post('/total-admin/users/:id/grant-credits', adminSecretAuth, async (req: Request, res: Response) => {
+  try {
+    const userId = Number(req.params.id);
+    const { credits, note } = req.body;
+
+    if (!credits || isNaN(Number(credits)) || Number(credits) <= 0) {
+      return res.status(400).json({ success: false, error: 'credits must be a positive number.' });
+    }
+    const amount = Math.floor(Number(credits));
+
+    // Find standalone admin
+    const user = await ChatbotAdmin.findOne({ where: { id: userId, is_standalone: true } });
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'Standalone user not found.' });
+    }
+
+    // Find their Business record (name is Standalone_<email>)
+    const business = await Business.findOne({ where: { name: `Standalone_${user.email}` } });
+    if (!business) {
+      return res.status(404).json({ success: false, error: `Business record not found for user ${user.email}.` });
+    }
+
+    // Atomically add credits
+    await business.increment('active_messages_count', { by: amount });
+    await business.reload();
+
+    console.log(`[TotalAdmin] Granted ${amount} credits to user "${user.email}" (business_id=${business.id}). Note: ${note || 'none'}. New balance: ${business.active_messages_count}`);
+
+    return res.json({
+      success: true,
+      message: `✅ Granted ${amount.toLocaleString()} credits to "${user.name}".`,
+      newBalance: business.active_messages_count,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
 
 export { router };

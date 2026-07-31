@@ -66,6 +66,8 @@ services:
       dockerfile: Dockerfile
     container_name: chatbot_admin_app
     restart: always
+    environment:
+      VITE_DISABLE_SIGNUP: true
     ports:
       - "5174:80"
     depends_on:
