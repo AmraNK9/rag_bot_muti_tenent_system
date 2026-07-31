@@ -71,7 +71,7 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
     }
   }, [actionRequests.length, onActionCountChange]);
 
-  const CONV_CACHE_KEY = 'chatbot_conversations_cache';
+  const CONV_CACHE_KEY = 'chatbot_conversations_cache_' + (chatbot?.id || '');
 
   const sortConversations = (list: Conversation[]) =>
     [...list].sort((a, b) => {
@@ -127,8 +127,8 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
   const loadMessages = useCallback(async (senderId: string) => {
     setLoadingMsgs(true);
     try {
-      const cached = await getCachedMessages(senderId, 50);
-      await getCachedCount(senderId);
+      const cached = await getCachedMessages(chatbot?.id || '', senderId, 50);
+      await getCachedCount(chatbot?.id || '', senderId);
 
       if (cached.length > 0) {
         // Cache hit — instant display (zero latency)
@@ -140,7 +140,7 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
 
         // Smart Silent Sync: only sync if we haven't synced this chat yet in this session
         if (!syncedSendersRef.current.has(senderId)) {
-          const maxId = await getMaxCachedId(senderId);
+          const maxId = await getMaxCachedId(chatbot?.id || '', senderId);
           try {
             const deltaData = await getMessagesSince(senderId, maxId);
             const newMsgs: Message[] = deltaData.messages || [];
@@ -203,7 +203,7 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
       }
 
       const oldestDisplayedId = messages.length > 0 ? messages[0].id : Infinity;
-      const olderCached = await getOlderCachedMessages(activeSender, oldestDisplayedId, 50);
+      const olderCached = await getOlderCachedMessages(chatbot?.id || '', activeSender, oldestDisplayedId, 50);
 
       if (olderCached.length > 0) {
         setMessages(prev => [...olderCached, ...prev]);
@@ -251,6 +251,7 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
 
     // Real-time message handler
     const handleNewMessage = (msg: any) => {
+      if (String(msg.chatbot_id) !== String(chatbot?.id)) return;
       // 1. Cache immediately
       cacheSingleMessage(msg).catch(err => console.warn('[Cache] Failed to cache socket message:', err));
 
@@ -324,7 +325,7 @@ export const ChatsTab: React.FC<ChatsTabProps> = ({ currentTab = 'chats', onActi
       // Sync messages for the active conversation if any
       if (activeSender) {
         try {
-          const maxId = await getMaxCachedId(activeSender);
+          const maxId = await getMaxCachedId(chatbot?.id || '', activeSender);
           if (maxId > 0) {
             const deltaData = await getMessagesSince(activeSender, maxId);
             const newMsgs: Message[] = deltaData.messages || [];

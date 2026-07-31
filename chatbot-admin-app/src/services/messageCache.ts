@@ -42,12 +42,14 @@ function getDB(): Promise<IDBPDatabase> {
  * Get cached messages for a sender, ordered by sent_date ASC (chronological).
  * Optionally limit to most recent N messages.
  */
-export async function getCachedMessages(senderId: string, limit?: number): Promise<Message[]> {
+export async function getCachedMessages(chatbotId: number | string, senderId: string, limit?: number): Promise<Message[]> {
   const db = await getDB();
   const tx = db.transaction(MESSAGES_STORE, 'readonly');
   const index = tx.store.index('by_sender');
-  const all = await index.getAll(senderId);
+  let all = await index.getAll(senderId);
   await tx.done;
+
+  all = all.filter((m: any) => String(m.chatbot_id) === String(chatbotId));
 
   // Sort ASC by sent_date (chronological — oldest first, newest at bottom)
   all.sort((a, b) => new Date(a.sent_date).getTime() - new Date(b.sent_date).getTime());
@@ -63,12 +65,14 @@ export async function getCachedMessages(senderId: string, limit?: number): Promi
  * Get the highest cached message ID for a given sender.
  * Used for delta sync: "give me everything since this ID".
  */
-export async function getMaxCachedId(senderId: string): Promise<number> {
+export async function getMaxCachedId(chatbotId: number | string, senderId: string): Promise<number> {
   const db = await getDB();
   const tx = db.transaction(MESSAGES_STORE, 'readonly');
   const index = tx.store.index('by_sender');
-  const all = await index.getAll(senderId);
+  let all = await index.getAll(senderId);
   await tx.done;
+
+  all = all.filter((m: any) => String(m.chatbot_id) === String(chatbotId));
 
   if (all.length === 0) return 0;
   return Math.max(...all.map((m: Message) => m.id));
@@ -77,13 +81,13 @@ export async function getMaxCachedId(senderId: string): Promise<number> {
 /**
  * Get total count of cached messages for a sender.
  */
-export async function getCachedCount(senderId: string): Promise<number> {
+export async function getCachedCount(chatbotId: number | string, senderId: string): Promise<number> {
   const db = await getDB();
   const tx = db.transaction(MESSAGES_STORE, 'readonly');
   const index = tx.store.index('by_sender');
-  const count = await index.count(senderId);
+  const all = await index.getAll(senderId);
   await tx.done;
-  return count;
+  return all.filter((m: any) => String(m.chatbot_id) === String(chatbotId)).length;
 }
 
 /**
@@ -113,6 +117,7 @@ export async function cacheSingleMessage(msg: Message): Promise<void> {
  * Returns messages BEFORE the oldest currently displayed message.
  */
 export async function getOlderCachedMessages(
+  chatbotId: number | string,
   senderId: string,
   beforeId: number,
   limit: number
@@ -120,8 +125,10 @@ export async function getOlderCachedMessages(
   const db = await getDB();
   const tx = db.transaction(MESSAGES_STORE, 'readonly');
   const index = tx.store.index('by_sender');
-  const all = await index.getAll(senderId);
+  let all = await index.getAll(senderId);
   await tx.done;
+
+  all = all.filter((m: any) => String(m.chatbot_id) === String(chatbotId));
 
   // Filter messages with id < beforeId, sort ASC, take last `limit`
   const older = all
