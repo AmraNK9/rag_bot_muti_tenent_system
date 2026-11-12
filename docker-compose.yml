@@ -97,7 +97,17 @@ services:
     depends_on:
       - backend
 
-  # 6. Business Admin App (Frontend)
+  # 6. Portfolio / Landing Page (Static Website)
+  portfolio-web:
+    build:
+      context: ./portfolio-web
+      dockerfile: Dockerfile
+    container_name: portfolio_web
+    restart: always
+    ports:
+      - "5177:80"
+
+  # 7. Business Admin App (Frontend)
   admin-app:
     build:
       context: ./admin-app

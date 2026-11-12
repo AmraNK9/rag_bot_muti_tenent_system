@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhayayPay (ဖြေပေး) — AI Chatbot Platform for Myanmar Businesses</title>
+  <meta name="description" content="PhayayPay (ဖြေပေး) is a professional AI-powered SaaS chatbot management platform built for Myanmar businesses. Deploy RAG-powered bots on Telegram and Facebook in minutes." />
+  <meta name="keywords" content="AI chatbot, Myanmar, SaaS, Telegram bot, RAG, chatbot management, PhayayPay, ဖြေပေး, NayaTech" />
+  <meta name="author" content="NayaTech Myanmar" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="PhayayPay — AI Chatbot Platform" />
+  <meta property="og:description" content="Deploy AI-powered chatbots for your Myanmar business in minutes. RAG-powered, Multi-tenant, Myanmar language ready." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:image"       content="assets/logo.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Preload critical font -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
+
+  <style>
+    /* Inline critical: cursor glow */
+    #cursor-glow {
+      position: fixed;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+      top: 0; left: 0;
+      transition: none;
+      will-change: transform;
+    }
+
+    /* Nav active link */
+    .nav-links a.active { color: var(--clr-text); }
+  </style>
+</head>
+<body>
+
+<!-- Cursor Glow -->
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<!-- =============================================
+     NAVBAR
+     ============================================= -->
+<header>
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+
+      <!-- Brand -->
+      <a href="#hero" class="nav-brand" aria-label="PhayayPay Home">
+        <img src="assets/logo.jpg" alt="PhayayPay Logo" class="nav-logo" width="38" height="38" />
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">PhayayPay</span>
+          <span class="nav-brand-sub">ဖြေပေး · AI Platform</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#tech-stack">Tech Stack</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Desktop Actions -->
+      <div class="nav-actions">
+        <a href="https://t.me/AmraNK9" target="_blank" rel="noopener" class="btn-nav-tg" aria-label="Contact on Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+          Telegram
+        </a>
+        <a href="mailto:nayatech.myanmar@gmail.com" class="btn-nav-cta" aria-label="Email us">
+          Get Started →
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <button class="mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+  <a href="#features"     >Features</a>
+  <a href="#how-it-works" >How It Works</a>
+  <a href="#tech-stack"   >Tech Stack</a>
+  <a href="#pricing"      >Pricing</a>
+  <a href="#contact"      >Contact</a>
+</div>
+
+<!-- =============================================
+     HERO SECTION
+     ============================================= -->
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb-2" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+
+    <!-- Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot" aria-hidden="true"></span>
+        AI-Powered SaaS Platform · Now Available
+      </div>
+
+      <h1 class="hero-title">
+        Myanmar Business အတွက်
+        <span class="line-2">Smarter AI Chatbot</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        <strong>PhayayPay (ဖြေပေး)</strong> သည် RAG-Powered AI Engine ၊ Multi-Tenant Management ၊ Telegram & Facebook Integration တို့ပါဝင်သော Myanmar Business များအတွက် ရည်ရွယ်ထားသော Professional Chatbot Platform ဖြစ်သည်။
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://t.me/AmraNK9" target="_blank" rel="noopener" class="btn-primary" id="hero-cta-tg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+          Telegram မှ ဆက်သွယ်ရန်
+        </a>
+        <a href="#features" class="btn-secondary" id="hero-cta-learn">
+          Features ကြည့်ရန် ↓
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats" aria-label="Platform statistics">
+        <div class="stat-item">
+          <span class="stat-value" data-count="3" data-suffix="+" aria-label="3+ bot roles">3+</span>
+          <span class="stat-label">Bot Roles</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count="2" data-suffix=" Platforms" aria-label="2 platforms">2</span>
+          <span class="stat-label">Platforms</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" data-count="100" data-suffix="%" aria-label="100% Myanmar Ready">100%</span>
+          <span class="stat-label">Myanmar Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual: Live Chat Mockup -->
+    <div class="hero-visual" aria-label="Chat interface demo">
+
+      <!-- Floating Badges -->
+      <div class="hero-badge-float badge-1" aria-hidden="true">
+        <span class="badge-icon">🧠</span>
+        <div>
+          <div class="badge-val">RAG Powered</div>
+          <div class="badge-sub">DeepSeek + ChromaDB</div>
+        </div>
+      </div>
+
+      <div class="hero-badge-float badge-2" aria-hidden="true">
+        <span class="badge-icon">⚡</span>
+        <div>
+          <div class="badge-val">Real-time Streaming</div>
+          <div class="badge-sub">Async LLM Processing</div>
+        </div>
+      </div>
+
+      <div class="hero-badge-float badge-3" aria-hidden="true">
+        <span class="badge-icon">🇲🇲</span>
+        <div>
+          <div class="badge-val">Myanmar Language</div>
+          <div class="badge-sub">Smart Chunker</div>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-window" role="presentation">
+        <div class="chat-header">
+          <div class="chat-avatar" aria-hidden="true">🤖</div>
+          <div class="chat-info">
+            <span class="chat-name">PhayayPay Bot</span>
+            <span class="chat-status">Online · AI Ready</span>
+          </div>
+          <svg class="chat-tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-label="Telegram">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/>
+          </svg>
+        </div>
+
+        <div class="chat-body" id="chat-body">
+          <!-- Initial messages -->
+          <div class="chat-msg bot" style="animation-delay:0.2s">
+            <div class="msg-avatar bot" aria-hidden="true">🤖</div>
+            <div class="msg-bubble">မင်္ဂလာပါ! ကျွန်တော် PhayayPay Bot ပါ။ ဘာကူညီပေးရမလဲ? 😊</div>
+          </div>
+          <div class="chat-msg user" style="animation-delay:0.6s">
+            <div class="msg-avatar user-av" aria-hidden="true">U</div>
+            <div class="msg-bubble">Product အကြောင်း ပြောပြပါ</div>
+          </div>
+          <div class="chat-msg bot" style="animation-delay:1s">
+            <div class="msg-avatar bot" aria-hidden="true">🤖</div>
+            <div class="msg-bubble">ကျွန်တော်တို့ RAG AI engine သုံးပြီး မြန်မာဘာသာနဲ့ တိကျသော အဖြေတွေ ပေးနိုင်ပါတယ်! 🇲🇲✨</div>
+          </div>
+
+          <!-- Typing indicator (controlled by JS) -->
+          <div class="chat-msg bot" id="typing-msg" style="display:none">
+            <div class="msg-avatar bot" aria-hidden="true">🤖</div>
+            <div class="typing-indicator" aria-label="Bot is typing">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-footer" aria-hidden="true">
+          <div class="chat-input-bar">Message PhayayPay Bot...</div>
+          <div class="chat-send-btn">➤</div>
+        </div>
+      </div>
+
+    </div><!-- /hero-visual -->
+  </div><!-- /hero-inner -->
+</section>
+
+<!-- =============================================
+     FEATURES SECTION
+     ============================================= -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="features-head">
+      <div class="section-label reveal">Platform Features</div>
+      <h2 class="features-title reveal delay-1" id="features-title">
+        လုပ်ငန်းတိုင်း လိုအပ်တဲ့<br>
+        <span class="gradient-text">AI Chatbot Features များ</span>
+      </h2>
+      <p class="features-sub reveal delay-2">
+        Customer Service ကနေ Sales Automation အထိ — PhayayPay က Myanmar Business တွေအတွက် အဆင်သင့် ဖြေရှင်းချက်တွေ ပေးထားပါတယ်။
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <!-- Feature 1 -->
+      <article class="feature-card reveal delay-1">
+        <div class="feature-icon-wrap" aria-hidden="true">🧠</div>
+        <h3 class="feature-name">RAG-Powered AI Engine</h3>
+        <p class="feature-desc">
+          DeepSeek LLM + Voyage AI Embeddings + ChromaDB Vector Store ကို ပေါင်းစပ်အသုံးပြု၍ Customer Questions တွေကို Knowledge Base ကနေ တိကျသော Contextual Answers ပေးနိုင်သည်။
+        </p>
+      </article>
+
+      <!-- Feature 2 -->
+      <article class="feature-card reveal delay-2">
+        <div class="feature-icon-wrap" aria-hidden="true">👥</div>
+        <h3 class="feature-name">Multi-Tenant SaaS</h3>
+        <p class="feature-desc">
+          Business တစ်ခုချင်းစီ Account ခွဲပြီး Subscription Quota ၊ Bot Limit ၊ Credit System တို့ကို သီးသန့် Manage လုပ်နိုင်သည်။ Unlimited Tenants ကို Support လုပ်သည်။
+        </p>
+      </article>
+
+      <!-- Feature 3 -->
+      <article class="feature-card reveal delay-3">
+        <div class="feature-icon-wrap" aria-hidden="true">🔌</div>
+        <h3 class="feature-name">Telegram & Facebook Integration</h3>
+        <p class="feature-desc">
+          Bot ကို Telegram ပေါ်မှာ Webhook နဲ့ ချက်ချင်း Deploy လုပ်နိုင်ပြီး Facebook Messenger Integration ပါ Support ပြုလုပ်သည်။ ngrok/Cloudflared Tunnel Auto-Setup ပါ Built-in ပါဝင်သည်။
+        </p>
+      </article>
+
+      <!-- Feature 4 -->
+      <article class="feature-card reveal delay-1">
+        <div class="feature-icon-wrap" aria-hidden="true">🇲🇲</div>
+        <h3 class="feature-name">Myanmar Language Optimized</h3>
+        <p class="feature-desc">
+          Myanmar ဘာသာ Text ၏ Word Spacing နှင့် Sentence Structure ကို အထူး Optimize ပြုလုပ်ထားသော Smart Myanmar Chunker ဖြင့် ChromaDB ထဲသို့ Clean Vector Ingestion ပြုလုပ်နိုင်သည်။
+        </p>
+      </article>
+
+      <!-- Feature 5 -->
+      <article class="feature-card reveal delay-2">
+        <div class="feature-icon-wrap" aria-hidden="true">💳</div>
+        <h3 class="feature-name">Built-in Billing & KPay Top-Up</h3>
+        <p class="feature-desc">
+          KPay Payment Transaction Code ထည့်၍ Credit Top-Up တောင်းဆိုနိုင်သည်။ Subscription Upgrade ၊ Credit Deduction နှင့် Payment History Tracking တို့ Built-in ပါဝင်သည်။
+        </p>
+      </article>
+
+      <!-- Feature 6 -->
+      <article class="feature-card reveal delay-3">
+        <div class="feature-icon-wrap" aria-hidden="true">🔍</div>
+        <h3 class="feature-name">Hybrid Search System</h3>
+        <p class="feature-desc">
+          Pure Vector Cosine Similarity (100%) ဒါမှမဟုတ် Hybrid Mode — Vector (70%) + Keyword Overlap (30%) ကို Query ပေါ် မူတည်၍ Dynamic ပြောင်းလဲနိုင်သည်။ LLM Tool-Calling Keyword Extraction ပါ Support ပြုသည်။
+        </p>
+      </article>
+
+    </div><!-- /features-grid -->
+  </div>
+</section>
+
+<!-- =============================================
+     HOW IT WORKS
+     ============================================= -->
+<section class="how-it-works" id="how-it-works" aria-labelledby="hiw-title">
+  <div class="container hiw-inner">
+
+    <!-- Left: Steps -->
+    <div class="hiw-content">
+      <div class="section-label reveal">Simple Process</div>
+      <h2 class="hiw-title reveal delay-1" id="hiw-title">
+        ၃ ဆင့်နဲ့
+        <span class="gradient-text">Bot Deploy လုပ်နိုင်တယ်</span>
+      </h2>
+      <p class="hiw-sub reveal delay-2">
+        Technical Knowledge မလိုဘဲ Account Register လုပ်ပြီး မိနစ်အနည်းငယ်အတွင်း AI Chatbot ကို Customer Service အတွက် Active ဖြစ်အောင် ပြုလုပ်နိုင်သည်။
+      </p>
+
+      <div class="steps">
+        <div class="step reveal delay-1">
+          <div class="step-num" aria-label="Step 1">1</div>
+          <div class="step-body">
+            <h3 class="step-title">Register & Setup</h3>
+            <p class="step-desc">Business Account Register လုပ်ပြီး Subscription Plan ရွေးချယ်ကာ Bot Configuration ပြုလုပ်ပါ။ Telegram Bot Token ၊ Custom Prompt နှင့် Bot Role (Sales/FAQ/Support/Custom) ကို သတ်မှတ်ပေးလိုက်ရုံသာ ဖြစ်သည်။</p>
+          </div>
+        </div>
+        <div class="step reveal delay-2">
+          <div class="step-num" aria-label="Step 2">2</div>
+          <div class="step-body">
+            <h3 class="step-title">Knowledge Base Upload</h3>
+            <p class="step-desc">Myanmar ဘာသာဖြင့် ရေးထားသော Product Info ၊ FAQ ၊ Service Guide စသည့် Documents တွေကို Upload လုပ်ပါ။ Smart Myanmar Chunker က Automatic ခွဲဆင့်ပြီး ChromaDB ထဲ Vector ပြောင်းသိမ်းပေးမည်ဖြစ်သည်။</p>
+          </div>
+        </div>
+        <div class="step reveal delay-3">
+          <div class="step-num" aria-label="Step 3">3</div>
+          <div class="step-body">
+            <h3 class="step-title">Deploy & Earn</h3>
+            <p class="step-desc">Bot ကို Deploy လုပ်ပြီးသည်နှင့် Telegram Channel ပေါ်မှာ Customer Messages တွေကို AI ကိုယ်တိုင် တုံ့ပြန်ပေးမည်ဖြစ်သည်။ Credit System ဖြင့် Usage ကို Track လုပ်ပြီး KPay Top-Up ဖြင့် Continue လုပ်နိုင်သည်။</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Architecture Diagram -->
+    <div class="hiw-visual reveal-right">
+      <div class="arch-diagram">
+        <div class="arch-title">System Architecture</div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-label">Messaging Platforms</div>
+          <div class="arch-items">
+            <div class="arch-item"><span>📱</span> Telegram Webhook</div>
+            <div class="arch-item"><span>💬</span> Facebook Messenger</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">↓</div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-label">Backend API (Node.js + Express)</div>
+          <div class="arch-items">
+            <div class="arch-item"><span>🔐</span> JWT Auth</div>
+            <div class="arch-item"><span>⚡</span> Async Queue</div>
+            <div class="arch-item"><span>🪵</span> Debug Logger</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">↓</div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-label">AI / RAG Pipeline</div>
+          <div class="arch-items">
+            <div class="arch-item"><span>🧠</span> DeepSeek LLM</div>
+            <div class="arch-item"><span>🔍</span> Voyage Embeddings</div>
+            <div class="arch-item"><span>📦</span> ChromaDB Vectors</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">↓</div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-label">Data Layer</div>
+          <div class="arch-items">
+            <div class="arch-item"><span>🗄️</span> PostgreSQL + pgvector</div>
+            <div class="arch-item"><span>⚡</span> Redis Cache</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">↓</div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-label">Admin Dashboards</div>
+          <div class="arch-items">
+            <div class="arch-item"><span>👑</span> Total Admin</div>
+            <div class="arch-item"><span>🤝</span> Reseller</div>
+            <div class="arch-item"><span>🏢</span> Business Admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+     TECH STACK
+     ============================================= -->
+<section class="tech-stack" id="tech-stack" aria-labelledby="tech-title">
+  <div class="container">
+    <div class="tech-stack-head">
+      <div class="section-label reveal">Technology Stack</div>
+      <h2 class="tech-title reveal delay-1" id="tech-title">
+        <span class="gradient-text">Enterprise-Grade</span> Technologies
+      </h2>
+      <p class="tech-sub reveal delay-2">Production-ready tech stack ကိုသာ ရွေးချယ်အသုံးပြုထားသည်</p>
+    </div>
+
+    <div class="tech-grid">
+      <article class="tech-card reveal delay-1">
+        <div class="tech-emoji" aria-hidden="true">🟢</div>
+        <div class="tech-name">Node.js v20+</div>
+        <div class="tech-role">Runtime & Server</div>
+        <span class="tech-badge infra">Infrastructure</span>
+      </article>
+      <article class="tech-card reveal delay-2">
+        <div class="tech-emoji" aria-hidden="true">🔷</div>
+        <div class="tech-name">TypeScript</div>
+        <div class="tech-role">Type-Safe Language</div>
+        <span class="tech-badge infra">Infrastructure</span>
+      </article>
+      <article class="tech-card reveal delay-3">
+        <div class="tech-emoji" aria-hidden="true">🚂</div>
+        <div class="tech-name">Express.js</div>
+        <div class="tech-role">Web Framework</div>
+        <span class="tech-badge infra">Infrastructure</span>
+      </article>
+      <article class="tech-card reveal delay-4">
+        <div class="tech-emoji" aria-hidden="true">🧠</div>
+        <div class="tech-name">DeepSeek LLM</div>
+        <div class="tech-role">Language Model</div>
+        <span class="tech-badge ai">AI Engine</span>
+      </article>
+      <article class="tech-card reveal delay-1">
+        <div class="tech-emoji" aria-hidden="true">🚢</div>
+        <div class="tech-name">Voyage AI</div>
+        <div class="tech-role">Text Embeddings</div>
+        <span class="tech-badge ai">AI Engine</span>
+      </article>
+      <article class="tech-card reveal delay-2">
+        <div class="tech-emoji" aria-hidden="true">🌈</div>
+        <div class="tech-name">ChromaDB</div>
+        <div class="tech-role">Vector Database</div>
+        <span class="tech-badge db">Database</span>
+      </article>
+      <article class="tech-card reveal delay-3">
+        <div class="tech-emoji" aria-hidden="true">🐘</div>
+        <div class="tech-name">PostgreSQL + pgvector</div>
+        <div class="tech-role">Relational DB</div>
+        <span class="tech-badge db">Database</span>
+      </article>
+      <article class="tech-card reveal delay-4">
+        <div class="tech-emoji" aria-hidden="true">⚡</div>
+        <div class="tech-name">Redis</div>
+        <div class="tech-role">Caching Layer</div>
+        <span class="tech-badge rt">Real-time</span>
+      </article>
+      <article class="tech-card reveal delay-1">
+        <div class="tech-emoji" aria-hidden="true">🐳</div>
+        <div class="tech-name">Docker + Compose</div>
+        <div class="tech-role">Containerization</div>
+        <span class="tech-badge infra">Infrastructure</span>
+      </article>
+      <article class="tech-card reveal delay-2">
+        <div class="tech-emoji" aria-hidden="true">⚛️</div>
+        <div class="tech-name">React + Vite</div>
+        <div class="tech-role">Admin Dashboards</div>
+        <span class="tech-badge infra">Frontend</span>
+      </article>
+      <article class="tech-card reveal delay-3">
+        <div class="tech-emoji" aria-hidden="true">🔐</div>
+        <div class="tech-name">JWT + bcrypt</div>
+        <div class="tech-role">Auth & Security</div>
+        <span class="tech-badge infra">Security</span>
+      </article>
+      <article class="tech-card reveal delay-4">
+        <div class="tech-emoji" aria-hidden="true">🌐</div>
+        <div class="tech-name">ngrok / Cloudflared</div>
+        <div class="tech-role">Webhook Tunneling</div>
+        <span class="tech-badge infra">Infrastructure</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PRICING
+     ============================================= -->
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="pricing-head">
+      <div class="section-label reveal">Flexible Pricing</div>
+      <h2 class="pricing-title reveal delay-1" id="pricing-title">
+        လုပ်ငန်းအရွယ်အစားပေါ် မူတည်သော
+        <span class="gradient-text">Plan များ</span>
+      </h2>
+      <p class="pricing-sub reveal delay-2">
+        Starter ကနေ Enterprise အထိ — ကိုယ့်လုပ်ငန်းနဲ့ ကိုက်ညီမည့် Plan ကို ရွေးချယ်ပါ။ Contact ဆက်သွယ်ပြီး Custom Pricing ကိုလည်း တောင်းဆိုနိုင်သည်။
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card reveal delay-1">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">ဆက်သွယ်<span>ပါ</span></div>
+        <div class="plan-period">Custom Pricing · Per Agreement</div>
+        <p class="plan-desc">Small Business ၊ Self-Employed နှင့် Startup များအတွက် သင့်တော်သော Plan ဖြစ်သည်။</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features" aria-label="Starter plan features">
+          <li>Bot ၁ ခု Deploy</li>
+          <li>Telegram Integration</li>
+          <li>Knowledge Base Upload</li>
+          <li>Basic Analytics</li>
+          <li>KPay Credit Top-Up</li>
+          <li class="unavail">Custom Bot Roles</li>
+          <li class="unavail">Multiple Tenants</li>
+        </ul>
+        <a href="https://t.me/AmraNK9" target="_blank" rel="noopener" class="btn-plan outline" id="starter-plan-btn">
+          Telegram ဆက်သွယ်ရန်
+        </a>
+      </div>
+
+      <!-- Pro (Popular) -->
+      <div class="pricing-card popular reveal delay-2">
+        <span class="popular-badge">Most Popular</span>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">ဆက်သွယ်<span>ပါ</span></div>
+        <div class="plan-period">Custom Pricing · Per Agreement</div>
+        <p class="plan-desc">Growing Business များနှင့် Customer Service ကို Automate ချင်သော လုပ်ငန်းများအတွက်။</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features" aria-label="Pro plan features">
+          <li>Bot ၅ ခု Deploy</li>
+          <li>Telegram + Facebook</li>
+          <li>Advanced Knowledge Base</li>
+          <li>Hybrid Search (Vector + Keyword)</li>
+          <li>Custom Bot Roles (Sales/FAQ/Support)</li>
+          <li>KPay Billing System</li>
+          <li>Analytics Dashboard</li>
+        </ul>
+        <a href="mailto:nayatech.myanmar@gmail.com" class="btn-plan filled" id="pro-plan-btn">
+          Email ဆက်သွယ်ရန်
+        </a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card reveal delay-3">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-period">Negotiable · SLA Guaranteed</div>
+        <p class="plan-desc">Reseller ၊ Agency များနှင့် Multi-Tenant System တစ်ခုလုံး ခိုင်းချင်သော Client များအတွက်။</p>
+        <div class="plan-divider"></div>
+        <ul class="plan-features" aria-label="Enterprise plan features">
+          <li>Unlimited Bots</li>
+          <li>White-label Reseller App</li>
+          <li>Full Multi-Tenant Management</li>
+          <li>Total Admin Dashboard</li>
+          <li>Custom LLM Integration</li>
+          <li>Priority Support</li>
+          <li>Custom Deployment</li>
+        </ul>
+        <a href="https://t.me/AmraNK9" target="_blank" rel="noopener" class="btn-plan outline" id="enterprise-plan-btn">
+          Telegram ဆက်သွယ်ရန်
+        </a>
+      </div>
+
+    </div><!-- /pricing-grid -->
+  </div>
+</section>
+
+<!-- =============================================
+     CONTACT / CTA SECTION
+     ============================================= -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-inner">
+
+    <!-- Left: Contact Info -->
+    <div class="contact-content reveal-left">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="contact-title" id="contact-title">
+        AI Chatbot Platform<br>
+        <span class="gradient-text">ကို စမ်းသပ်ချင်ပါသလား?</span>
+      </h2>
+      <p class="contact-sub">
+        NayaTech Myanmar ရဲ့ PhayayPay Platform အကြောင်း ပိုမိုသိလိုလျှင် ၊ Demo ကြည့်ချင်လျှင် ၊ ဒါမှမဟုတ် Custom Plan တောင်းဆိုချင်လျှင် ကျွန်တော်တို့ကို ဆက်သွယ်ပေးပါ။ မြန်ဆန်စွာ တုံ့ပြန်ပါမည်။
+      </p>
+
+      <div class="contact-channels" role="list">
+
+        <!-- Telegram -->
+        <a href="https://t.me/AmraNK9" target="_blank" rel="noopener"
+           class="contact-channel" role="listitem"
+           id="contact-tg-link" aria-label="Contact on Telegram @AmraNK9">
+          <div class="channel-icon tg" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#26A5E4"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+          </div>
+          <div class="channel-info">
+            <span class="channel-label">Telegram</span>
+            <span class="channel-value">@AmraNK9</span>
+          </div>
+          <span class="channel-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:nayatech.myanmar@gmail.com"
+           class="contact-channel" role="listitem"
+           id="contact-email-link" aria-label="Email nayatech.myanmar@gmail.com">
+          <div class="channel-icon email" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#A78BFA"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="channel-info">
+            <span class="channel-label">Email (Main)</span>
+            <span class="channel-value">nayatech.myanmar@gmail.com</span>
+          </div>
+          <span class="channel-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:+959420479093"
+           class="contact-channel" role="listitem"
+           id="contact-phone-link" aria-label="Call 09420479093">
+          <div class="channel-icon phone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#10B981"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div class="channel-info">
+            <span class="channel-label">Phone / WhatsApp</span>
+            <span class="channel-value">09420479093</span>
+          </div>
+          <span class="channel-arrow" aria-hidden="true">→</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Right: CTA Box -->
+    <div class="contact-visual reveal-right">
+      <div class="cta-box">
+        <span class="cta-icon" aria-hidden="true">🚀</span>
+        <h3 class="cta-tagline">
+          AI Chatbot ကို<br>
+          <span class="gradient-text">ယနေ့ပဲ စတင်ပါ</span>
+        </h3>
+        <p class="cta-body">
+          Demo ကြည့်ချင်ပါသလား? RAG Bot တစ်ခု Test Drive ရဖို့ ကျွန်တော်တို့ကို ဆက်သွယ်ပါ။ Free Consultation ကိုလည်း ပေးနိုင်ပါတယ်။
+        </p>
+        <div class="cta-actions">
+          <a href="https://t.me/AmraNK9" target="_blank" rel="noopener" class="btn-cta-tg" id="cta-tg-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+            Telegram မှာ Message လုပ်ရန်
+          </a>
+          <a href="mailto:nayatech.myanmar@gmail.com" class="btn-cta-email" id="cta-email-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email ပို့ရန်
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer class="footer" role="contentinfo">
+  <div class="container footer-inner">
+
+    <a href="#hero" class="footer-brand" aria-label="PhayayPay - Back to top">
+      <img src="assets/logo.jpg" alt="PhayayPay" class="footer-logo" width="32" height="32" />
+      <div>
+        <div class="footer-name">PhayayPay (ဖြေပေး)</div>
+        <div class="footer-tagline">by NayaTech Myanmar</div>
+      </div>
+    </a>
+
+    <ul class="footer-links" role="list">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#tech-stack">Tech Stack</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="https://t.me/AmraNK9" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="mailto:nayatech.myanmar@gmail.com">Email</a></li>
+    </ul>
+
+    <p class="footer-copy">
+      © 2026 NayaTech Myanmar · All rights reserved
+    </p>
+
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/main.js" defer></script>
+
+</body>
+</html>

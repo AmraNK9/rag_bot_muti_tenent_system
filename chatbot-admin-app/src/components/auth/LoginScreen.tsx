@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { login as apiLogin, registerStandalone } from '../../api/client';
+import { SIGNUP_DISABLED } from '../../constants';
 
-
-const SIGNUP_DISABLED = import.meta.env.VITE_DISABLE_SIGNUP === 'true';
 
 export const LoginScreen: React.FC = () => {
   const { t } = useTranslation('auth');
