@@ -1,176 +1,162 @@
 // =============================================
-// PhayayPay — Portfolio Web — main.js
+// PhayayPay (ဖြေပေး) — Portfolio Web — main.js
 // =============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-
-  // ── Navbar scroll effect ──────────────────
+  // ── Navbar scroll shadow ───────────────────
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-  }, { passive: true });
+  if (navbar) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 24);
+      },
+      { passive: true }
+    );
+  }
 
-  // ── Mobile menu ───────────────────────────
+  // ── Mobile navigation drawer ───────────────
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileClose = document.getElementById('mobile-close');
 
-  hamburger?.addEventListener('click', () => {
-    mobileMenu.classList.add('open');
+  const openMobileMenu = () => {
+    if (!mobileMenu) return;
+    mobileMenu.hidden = false;
     document.body.style.overflow = 'hidden';
-  });
-
-  const closeMobile = () => {
-    mobileMenu.classList.remove('open');
-    document.body.style.overflow = '';
+    hamburger?.setAttribute('aria-expanded', 'true');
   };
 
-  mobileClose?.addEventListener('click', closeMobile);
-  mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
+  const closeMobileMenu = () => {
+    if (!mobileMenu) return;
+    mobileMenu.hidden = true;
+    document.body.style.overflow = '';
+    hamburger?.setAttribute('aria-expanded', 'false');
+  };
 
-  // ── Scroll reveal ─────────────────────────
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  hamburger?.addEventListener('click', openMobileMenu);
+  mobileClose?.addEventListener('click', closeMobileMenu);
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
 
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
-    .forEach(el => revealObserver.observe(el));
-
-  // ── Animated counters ─────────────────────
-  const counters = document.querySelectorAll('[data-count]');
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(el => counterObserver.observe(el));
-
-  function animateCounter(el) {
-    const target = parseInt(el.dataset.count, 10);
-    const suffix = el.dataset.suffix || '';
-    const duration = 1800;
-    const start = performance.now();
-
-    function update(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(update);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
+      closeMobileMenu();
     }
+  });
 
-    requestAnimationFrame(update);
-  }
-
-  // ── Typing indicator loop in hero chat ───
-  const typingMsg = document.getElementById('typing-msg');
-  const chatBody  = document.getElementById('chat-body');
-
-  if (typingMsg && chatBody) {
-    const chatMessages = [
-      { role: 'user',  text: 'ကျွန်တော့်ဆိုင်ရဲ့ bot ကို ဘယ်လို deploy လုပ်မလဲ?' },
-      { role: 'bot',   text: '😊 ဆိုင်တစ်ဆိုင်ကို Bot တစ်ခု configure လုပ်ပြီး Telegram မှာ ချက်ချင်း deploy လုပ်လို့ ရပါတယ်!' },
-      { role: 'user',  text: 'Myanmar language support ရှိလား?' },
-      { role: 'bot',   text: '🇲🇲 ဟုတ်ကဲ့! Myanmar Smart Chunker ပါဝင်ပြီး မြန်မာဘာသာနဲ့ RAG ပြုလုပ်နိုင်ပါတယ်။' },
-    ];
-
-    let msgIdx = 0;
-
-    function addMessage() {
-      if (msgIdx >= chatMessages.length) {
-        // Reset
-        const oldMsgs = chatBody.querySelectorAll('.chat-msg');
-        oldMsgs.forEach(m => m.remove());
-        msgIdx = 0;
-        // bring back initial messages
-        addInitialMessages();
-        return;
-      }
-
-      const msg = chatMessages[msgIdx++];
-      const isBot = msg.role === 'bot';
-
-      // Show typing first for bot
-      if (isBot) {
-        typingMsg.style.display = 'flex';
-        typingMsg.style.animation = 'none';
-        setTimeout(() => {
-          typingMsg.style.display = 'none';
-          insertMsg(msg);
-          setTimeout(addMessage, 2500);
-        }, 1500);
-      } else {
-        insertMsg(msg);
-        setTimeout(addMessage, 1200);
-      }
-    }
-
-    function insertMsg(msg) {
-      const isBot = msg.role === 'bot';
-      const div = document.createElement('div');
-      div.className = `chat-msg ${isBot ? 'bot' : 'user'}`;
-      div.style.animationDelay = '0s';
-      div.innerHTML = `
-        <div class="msg-avatar ${isBot ? 'bot' : 'user-av'}">${isBot ? '🤖' : 'U'}</div>
-        <div class="msg-bubble">${msg.text}</div>
-      `;
-      chatBody.insertBefore(div, typingMsg);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    function addInitialMessages() {
-      // Already in HTML, just reset
-    }
-
-    // Start cycle after 3s
-    setTimeout(addMessage, 3500);
-  }
-
-  // ── Smooth nav link active state ─────────
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-links a');
-
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(a => {
-          a.classList.remove('active');
-          if (a.getAttribute('href') === `#${entry.target.id}`) {
-            a.classList.add('active');
+  // ── Subtle scroll reveal ───────────────────
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
           }
         });
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(s => sectionObserver.observe(s));
-
-  // ── Cursor glow effect ────────────────────
-  const cursor = document.getElementById('cursor-glow');
-  if (cursor && window.matchMedia('(hover: hover)').matches) {
-    let animId;
-    let cx = 0, cy = 0, tx = 0, ty = 0;
-
-    window.addEventListener('mousemove', e => {
-      tx = e.clientX; ty = e.clientY;
-    }, { passive: true });
-
-    function animCursor() {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      cursor.style.transform = `translate(${cx - 150}px, ${cy - 150}px)`;
-      animId = requestAnimationFrame(animCursor);
-    }
-    animCursor();
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('visible'));
   }
 
+  // ── Active nav link highlight ──────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            const isMatch = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('active', isMatch);
+          });
+        });
+      },
+      { threshold: 0.35 }
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  // ── Interactive Hero Inbox Scenario Switcher ──
+  const scenarios = [
+    {
+      customer: 'မင်္ဂလာပါ၊ iPhone 15 Pro 256GB လက်ကျန်ရှိသေးလားဗျ။ ဈေးဘယ်လောက်လဲ။',
+      replyLabel: 'PhayayPay · Knowledge Base မှ ဖြေကြားသည်',
+      reply:
+        'မင်္ဂလာပါရှင့်။ iPhone 15 Pro (256GB) လက်ကျန်ရှိပါတယ်ရှင့်။ လက်ရှိဈေးနှုန်းမှာ ၄,၂၅၀,၀၀၀ ကျပ် ဖြစ်ပြီး ရန်ကုန်မြို့တွင်း နေ့ချင်းပို့ပေးပါတယ်။ မှာယူလိုပါက အမည်နှင့် ဖုန်းနံပါတ် ပေးထားနိုင်ပါတယ်ရှင့်။',
+      source: 'အကိုးအကား: ကုန်ပစ္စည်းစာရင်း & ဈေးနှုန်းဇယား',
+    },
+    {
+      customer: 'နယ်မြို့တွေကို ဘယ်နှစ်ရက်နဲ့ ပို့ပေးလဲခင်ဗျာ။ ငွေဘယ်လိုလွှဲရမလဲ။',
+      replyLabel: 'PhayayPay · FAQ စာရွက်စာတမ်းမှ ဖြေကြားသည်',
+      reply:
+        'မင်္ဂလာပါရှင့်။ နယ်မြို့များသို့ ကားဂိတ်မှတစ်ဆင့် ၁ ရက်မှ ၃ ရက်အတွင်း ပို့ဆောင်ပေးပါတယ်။ ငွေပေးချေမှုအတွက် KBZPay နှင့် WavePay များဖြင့် ကြိုတင်ငွေလွှဲပေးချေနိုင်ပါတယ်ရှင့်။',
+      source: 'အကိုးအကား: ပို့ဆောင်ရေးနှင့် ငွေပေးချေမှုလမ်းညွှန်',
+    },
+    {
+      customer: 'ကုမ္ပဏီအတွက် အလုံး ၂၀ ကျော် မှာချင်လို့ ဈေးညှိချင်ပါတယ်။',
+      replyLabel: 'Admin Dashboard · ဝန်ထမ်းမှ တိုက်ရိုက်ဖြေကြားသည်',
+      reply:
+        'မင်္ဂလာပါခင်ဗျာ။ Corporate အော်ဒါအတွက် ကျွန်တော်တို့ အရောင်းတာဝန်ခံမှ တိုက်ရိုက် ဝင်ရောက်ဆွေးနွေးပေးပါမယ်။ လိုအပ်သည့် Model နှင့် Quotation ပို့ပေးမည့် Email လိပ်စာလေး ပြောပြပေးပါခင်ဗျာ။',
+      source: 'အခြေအနေ: Human Takeover Mode ဖွင့်ထားသည်',
+    },
+  ];
+
+  const tabs = document.querySelectorAll('.preview-tab');
+  const messagesEl = document.getElementById('preview-messages');
+  const sourceTextEl = document.getElementById('preview-source-text');
+
+  const renderScenario = (idx) => {
+    const item = scenarios[idx];
+    if (!item || !messagesEl) return;
+
+    messagesEl.replaceChildren();
+
+    const createMsgRow = (roleClass, roleText, bodyText) => {
+      const row = document.createElement('div');
+      row.className = `msg-row ${roleClass}`;
+
+      const role = document.createElement('div');
+      role.className = 'msg-role';
+      role.textContent = roleText;
+
+      const card = document.createElement('div');
+      card.className = 'msg-card';
+      card.textContent = bodyText;
+
+      row.append(role, card);
+      return row;
+    };
+
+    messagesEl.append(
+      createMsgRow('customer', 'Customer', item.customer),
+      createMsgRow('business', item.replyLabel, item.reply)
+    );
+
+    if (sourceTextEl) {
+      sourceTextEl.textContent = item.source;
+    }
+
+    tabs.forEach((tab, tabIdx) => {
+      const active = tabIdx === idx;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.getAttribute('data-scenario'));
+      if (!Number.isNaN(idx)) {
+        renderScenario(idx);
+      }
+    });
+  });
 });
